@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-glass="fosco" data-tone="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POWER KEY: protótipo do pop-up</title>
+<style>
+/* Vidro baseado na skill liquid-glass: tinta quase neutra, aro em luz interna e refração na borda. */
+:root {
+  --ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --blue: #0A84FF;
+}
+html[data-tone="escuro"] {
+  --ink: #fff; --num: rgba(255,255,255,.66);
+  --rim-top: rgba(255,255,255,.5); --rim-line: rgba(255,255,255,.12); --rim-bottom: rgba(255,255,255,.2);
+  --edge: rgba(0,0,0,.45); --ink-shadow: 0 1px 2px rgba(0,0,0,.45);
+  --shadow: 0 14px 34px rgba(0,0,0,.34), 0 2px 8px rgba(0,0,0,.22);
+}
+html[data-tone="claro"] {
+  --ink: #161618; --num: rgba(22,22,24,.66);
+  --rim-top: rgba(255,255,255,.95); --rim-line: rgba(255,255,255,.4); --rim-bottom: rgba(255,255,255,.6);
+  --edge: rgba(0,0,0,.16); --ink-shadow: none;
+  --shadow: 0 14px 34px rgba(0,0,0,.2), 0 2px 8px rgba(0,0,0,.1);
+}
+html[data-tone="escuro"][data-glass="fosco"] { --tint-a: rgba(58,58,62,.74); --tint-b: rgba(40,40,44,.78); }
+html[data-tone="escuro"][data-glass="transparente"] { --tint-a: rgba(44,44,48,.56); --tint-b: rgba(24,24,28,.62); }
+html[data-tone="claro"][data-glass="fosco"] { --tint-a: rgba(255,255,255,.66); --tint-b: rgba(240,240,244,.56); }
+html[data-tone="claro"][data-glass="transparente"] { --tint-a: rgba(255,255,255,.4); --tint-b: rgba(240,240,244,.28); }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #141415; color: #ededf0; font: 15px/1.5 var(--ui); }
+header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding: 18px 24px; }
+header p { margin: 0; flex: 1 1 320px; color: #b9b9c0; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 14px; }
+label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+input { accent-color: var(--blue); }
+main { display: grid; gap: 16px; padding: 0 24px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
+
+.scene { position: relative; height: 330px; border-radius: 12px; overflow: hidden; }
+.scene textarea {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 28px; border: 0; resize: none;
+  background: transparent; color: inherit; font: 20px/1.6 var(--ui); outline: none;
+}
+.scene:focus-within { box-shadow: 0 0 0 2px var(--blue); }
+.chat { background: #212122; color: #ececee; }
+.doc { background: #fff; color: #1c1c1e; }
+.art { color: #fff; background: #23104f; grid-column: 1 / -1; }
+.art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.art textarea { font: 600 34px/1.5 var(--display); }
+
+.popup {
+  position: absolute; z-index: 5; display: flex; padding: 6px 12px; border-radius: 22px; isolation: auto;
+  background: linear-gradient(180deg, var(--tint-a), var(--tint-b));
+  box-shadow: var(--shadow), 0 0 0 .5px var(--edge),
+    inset 0 1px .5px var(--rim-top), inset 0 0 0 1px var(--rim-line),
+    inset 0 -1px .5px var(--rim-bottom), inset 0 0 12px rgba(255,255,255,.06);
+  backdrop-filter: blur(8px) saturate(150%);
+  transform-origin: 24px 100%; animation: in 120ms cubic-bezier(.16,1,.3,1);
+}
+.popup.below { transform-origin: 24px 0; }
+.popup.one { padding: 6px 5px; border-radius: 27px; }
+@keyframes in { from { opacity: 0; transform: scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .popup { animation: none; } }
+.opt {
+  width: 44px; padding: 2px 0 4px; border: 0; background: none; color: var(--ink); cursor: default;
+  display: flex; flex-direction: column; align-items: center; gap: 3px; font-family: var(--display);
+}
+.opt b {
+  width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 24px; font-weight: 400; line-height: 1; text-shadow: var(--ink-shadow);
+}
+.opt span { font-size: 11px; line-height: 14px; color: var(--num); text-shadow: var(--ink-shadow); }
+.opt.sel b { background: var(--blue); color: #fff; text-shadow: none; box-shadow: inset 0 1px .5px rgba(255,255,255,.5); }
+</style>
+</head>
+<body>
+<header>
+  <p>Clique em um dos textos e segure a, e, i, o, u, c ou n. Escolha com 1 a 9, setas e Enter, ou mouse. Esc fecha.</p>
+  <fieldset aria-label="Vidro">
+    <label><input type="radio" name="glass" value="fosco" checked> Fosco</label>
+    <label><input type="radio" name="glass" value="transparente"> Transparente</label>
+  </fieldset>
+  <fieldset aria-label="Tema">
+    <label><input type="radio" name="tone" value="escuro" checked> Escuro</label>
+    <label><input type="radio" name="tone" value="claro"> Claro</label>
+  </fieldset>
+</header>
+<main>
+  <section class="scene chat"><textarea spellcheck="false" aria-label="Texto em app escuro">Oi! Consegue me mandar o arquivo final
+do projeto ainda hoje? Preciso revisar antes
+da reunião com o cliente.
+
+A</textarea></section>
+  <section class="scene doc"><textarea spellcheck="false" aria-label="Texto em documento claro">O relatório reúne os resultados do trimestre
+e as próximas etapas da campanha, com prazos
+e responsáveis por cada entrega.
+
+Reunião em Espan</textarea></section>
+  <section class="scene art">
+    <svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3b1a8f"/><stop offset=".5" stop-color="#e0447c"/><stop offset="1" stop-color="#ffb04a"/></linearGradient></defs>
+      <rect width="1200" height="330" fill="url(#sky)"/>
+      <circle cx="235" cy="165" r="95" fill="#ffd166"/><circle cx="420" cy="90" r="55" fill="#19c3d8"/>
+      <path d="M0 260 L190 130 L360 270 L560 110 L800 290 L1010 150 L1200 260 V330 H0Z" fill="#27124f" opacity=".75"/>
+      <g stroke="#fff" stroke-width="3" opacity=".5"><path d="M40 60H700M40 100H620M40 140H560M40 180H500"/></g>
+    </svg>
+    <textarea spellcheck="false" aria-label="Texto sobre imagem colorida">
+
+Coleção de verão
+O</textarea>
+  </section>
+</main>
+<script>
+const VARS = { a:'áãàâªäåæ', e:'éêèëē', i:'íîìï', o:'óõôòºöøœ', u:'úüùû', c:'çćč', n:'ñ' };
+const HOLD = 350, root = document.documentElement, NS = 'http://www.w3.org/2000/svg';
+const svg = document.createElementNS(NS, 'svg');
+svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.position = 'fixed';
+document.body.append(svg);
+const filters = new Map();
+
+/* Lente: perto da borda, cada pixel busca o fundo mais para dentro do painel, como vidro convexo. */
+function lens(w, h, r) {
+  const clear = root.dataset.glass === 'transparente';
+  const key = [w, h, r, clear].join('-');
+  if (filters.has(key)) return filters.get(key);
+  const ss = 2, W = w * ss, H = h * ss, band = 18, power = 26;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const cx = cv.getContext('2d'), img = cx.createImageData(W, H);
+  const sdf = (x, y) => {
+    const qx = Math.abs(x - w / 2) - (w / 2 - r), qy = Math.abs(y - h / 2) - (h / 2 - r);
+    return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
+  };
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const x = (i + .5) / ss, y = (j + .5) / ss, d = Math.max(0, -sdf(x, y));
+    const t = Math.max(0, 1 - d / band), m = (1 - Math.sqrt(1 - t * t)) * power;
+    let gx = sdf(x + .5, y) - sdf(x - .5, y), gy = sdf(x, y + .5) - sdf(x, y - .5);
+    const l = Math.hypot(gx, gy) || 1, k = (j * W + i) * 4;
+    img.data[k] = 128 - gx / l * m / power * 127;
+    img.data[k + 1] = 128 - gy / l * m / power * 127;
+    img.data[k + 2] = 128; img.data[k + 3] = 255;
+  }
+  cx.putImageData(img, 0, 0);
+  const id = 'lens' + filters.size, f = document.createElementNS(NS, 'filter');
+  f.id = id;
+  for (const [a, v] of Object.entries({ x: 0, y: 0, width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB' })) f.setAttribute(a, v);
+  f.innerHTML = `<feImage href="${cv.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="${clear ? 1.2 : 5}" result="b"/>
+    <feDisplacementMap in="b" in2="m" scale="${power * 2}" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feColorMatrix in="d" type="saturate" values="1.5"/>`;
+  svg.append(f); filters.set(key, id);
+  return id;
+}
+
+function caret(ta, at) {
+  const m = document.createElement('div'), cs = getComputedStyle(ta), s = document.createElement('span');
+  m.style.cssText = `position:absolute;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;inset:0;padding:${cs.padding};font:${cs.font}`;
+  m.textContent = ta.value.slice(0, at); s.textContent = ta.value[at] || '.';
+  m.append(s); ta.parentNode.append(m);
+  const p = { x: s.offsetLeft, y: s.offsetTop - ta.scrollTop, h: s.offsetHeight }; m.remove();
+  return p;
+}
+
+const scenes = [...document.querySelectorAll('.scene')].map(el => {
+  const ta = el.querySelector('textarea');
+  let pop = null, opts = [], sel = -1, at = 0, timer = 0;
+  const close = () => { clearTimeout(timer); pop?.remove(); pop = null; };
+  const mark = n => { sel = n; opts.forEach((o, i) => o.classList.toggle('sel', i === n)); };
+  const pick = n => {
+    const ch = opts[n]?.dataset.ch; if (!ch) return;
+    ta.setRangeText(ch, at, at + 1, 'end'); close(); ta.focus();
+  };
+  const refract = () => {
+    if (!pop) return;
+    const r = Math.min(parseFloat(getComputedStyle(pop).borderRadius), pop.offsetWidth / 2);
+    pop.style.backdropFilter = `url(#${lens(pop.offsetWidth, pop.offsetHeight, r)})`;
+  };
+  const open = (letter, index) => {
+    close(); at = index; sel = -1;
+    const up = letter !== letter.toLowerCase();
+    const list = [...VARS[letter.toLowerCase()]].map(c => up && c !== 'ª' && c !== 'º' ? c.toUpperCase() : c);
+    pop = document.createElement('div'); pop.className = 'popup' + (list.length === 1 ? ' one' : '');
+    opts = list.map((c, i) => {
+      const o = document.createElement('div'); o.className = 'opt'; o.dataset.ch = c;
+      o.innerHTML = `<b>${c}</b><span>${i + 1}</span>`;
+      o.onmouseenter = () => mark(i); o.onmousedown = e => { e.preventDefault(); pick(i); };
+      pop.append(o); return o;
+    });
+    el.append(pop);
+    const p = caret(ta, at), top = p.y - pop.offsetHeight - 6;
+    pop.style.left = Math.max(8, Math.min(p.x - 12, el.clientWidth - pop.offsetWidth - 8)) + 'px';
+    pop.style.top = (top < 8 ? p.y + p.h + 6 : top) + 'px';
+    pop.classList.toggle('below', top < 8);
+    if (/Chrome\//.test(navigator.userAgent)) refract();
+  };
+  ta.addEventListener('keydown', e => {
+    const mod = e.ctrlKey || e.altKey || e.metaKey;
+    if (!mod && e.repeat && VARS[e.key.toLowerCase()]) return e.preventDefault();
+    if (pop && !mod) {
+      const n = /^(Digit|Numpad)([1-9])$/.exec(e.code);
+      if (n && opts[n[2] - 1]) { e.preventDefault(); return pick(n[2] - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); return mark((sel + 1) % opts.length); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); return mark((sel < 1 ? opts.length : sel) - 1); }
+      if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); return pick(sel); }
+      if (e.key === 'Escape') { e.preventDefault(); return close(); }
+      if (e.key === 'Shift' || e.key === 'CapsLock') return;
+    }
+    close();
+    if (!mod && !e.isComposing && VARS[e.key.toLowerCase()]) {
+      const k = e.key; timer = setTimeout(() => open(k, ta.selectionStart - 1), HOLD);
+    }
+  });
+  ta.addEventListener('keyup', e => { if (VARS[e.key.toLowerCase()]) clearTimeout(timer); });
+  ta.addEventListener('mousedown', close); ta.addEventListener('blur', close);
+  return { ta, open, mark, refract };
+});
+document.querySelectorAll('input[type=radio]').forEach(i => i.onchange = () => {
+  root.dataset[i.name] = i.value; scenes.forEach(s => s.refract());
+});
+/* Estado inicial: um pop-up aberto em cada cena. */
+scenes.forEach((s, i) => { const v = s.ta.value; s.open(v.at(-1), v.length - 1); if (i === 2) s.mark(1); });
+</script>
+</body>
+</html>

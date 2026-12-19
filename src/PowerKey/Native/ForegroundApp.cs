@@ -1,0 +1,51 @@
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace PowerKey.Native;
+
+/// <summary>Perguntas sobre a janela em uso.</summary>
+internal static class ForegroundApp
+{
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(nint h, out uint pid);
+    [DllImport("kernel32.dll")] private static extern nint OpenProcess(uint access, bool inherit, uint pid);
+    [DllImport("kernel32.dll")] private static extern bool CloseHandle(nint h);
+    [DllImport("kernel32.dll", EntryPoint = "QueryFullProcessImageNameW", CharSet = CharSet.Unicode)]
+    private static extern bool QueryFullProcessImageName(nint p, uint flags, StringBuilder name, ref int size);
+    [DllImport("user32.dll", EntryPoint = "GetWindowTextW", CharSet = CharSet.Unicode)] private static extern int GetWindowText(nint h, StringBuilder s, int max);
+    [DllImport("shell32.dll")] private static extern int SHQueryUserNotificationState(out int state);
+
+    public static string ExeOf(nint window)
+    {
+        GetWindowThreadProcessId(window, out uint pid);
+        nint p = OpenProcess(0x1000, false, pid); // PROCESS_QUERY_LIMITED_INFORMATION
+        if (p == 0) return "";
+        var sb = new StringBuilder(1024);
+        int size = sb.Capacity;
+        bool ok = QueryFullProcessImageName(p, 0, sb, ref size);
+        CloseHandle(p);
+        return ok ? Path.GetFileName(sb.ToString()) : "";
+    }
+
+    public static string TitleOf(nint window)
+    {
+        var sb = new StringBuilder(512);
+        GetWindowText(window, sb, sb.Capacity);
+        return sb.ToString();
+    }
+
+    public static bool Matches(string entry, string exe) =>
+        entry.Equals(exe, StringComparison.OrdinalIgnoreCase) || (entry + ".exe").Equals(exe, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Jogo em tela cheia exclusiva.</summary>
+    public static bool IsExclusiveFullScreen() => SHQueryUserNotificationState(out int s) == 0 && s == 3;
+
+    /// <summary>Janela sem moldura cobrindo o monitor: jogo, vídeo ou navegador em F11.</summary>
+    public static bool IsBorderlessFullScreen(nint window)
+    {
+        if (!Win32.GetWindowRect(window, out var r)) return false;
+        var m = Win32.MonitorBounds(r);
+        bool covers = r.Left <= m.Left && r.Top <= m.Top && r.Right >= m.Right && r.Bottom >= m.Bottom;
+        return covers && ((long)Win32.GetWindowLongPtr(window, -16) & 0xC00000) != 0xC00000; // WS_CAPTION
+    }
+}
