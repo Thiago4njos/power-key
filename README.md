@@ -1,73 +1,129 @@
+<p align="center">
+  <img src="docs/imagens/capa.png" alt="POWER KEY: segure uma letra, escolha o acento">
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>Baixar o instalador</b></a> ·
+  <a href="#como-usar">Como usar</a> ·
+  <a href="#configurar">Configurar</a> ·
+  <a href="#por-dentro">Por dentro</a>
+</p>
+
 # POWER KEY
 
-Segure uma letra para ver os acentos, como no Mac. Funciona no Windows inteiro, sem administrador e sem mexer no layout do teclado.
+Segure uma letra e escolha o acento, como no Mac. O POWER KEY fica ao lado do relógio e funciona nos programas do Windows, sem trocar o layout do teclado e sem pedir administrador.
+
+Foi feito para quem escreve em português num teclado americano (ANSI), em que `ã`, `ç` e `é` pedem combinações de teclas. As combinações continuam funcionando; o app só acrescenta um caminho mais fácil.
+
+<p align="center">
+  <img src="docs/imagens/demo-numero.gif" width="720" alt="Animação: segurar A, apertar 2 e sair ã">
+</p>
+
+## Como funciona
+
+1. **Você digita normalmente.** A letra sai na hora.
+2. **Segurou a letra**, ela não se repete. Depois de 350 ms, abre um painel de vidro logo acima dela, com os acentos numerados.
+3. **Escolheu**, o app apaga a letra simples e escreve a acentuada no lugar.
+4. **Desistiu?** Continue digitando: o painel fecha e a tecla sai normalmente.
+
+O painel nunca tira o foco da janela em que você está escrevendo.
+
+## Como usar
+
+| Tecla | O que faz |
+|---|---|
+| Segurar `A` `E` `I` `O` `U` `C` `N` | Abre os acentos |
+| `1` a `9` (também no numérico) | Escolhe pelo número |
+| `←` `→` e `Enter` | Escolhe pelas setas |
+| Clique | Escolhe com o mouse |
+| `Esc` | Fecha sem mudar nada |
+| Qualquer outra tecla | Fecha e é digitada |
+| `Shift` ou `Caps Lock` | Mostra em maiúsculas |
+| `Ctrl`, `Alt` ou `Win` + letra | Atalho normal, o app não interfere |
+
+<p align="center">
+  <img src="docs/imagens/demo-setas.gif" width="720" alt="Animação: segurar E, andar com as setas e apertar Enter">
+</p>
+
+### Acentos de cada letra
+
+<p align="center">
+  <img src="docs/imagens/letras.png" width="720" alt="Opções das letras A, O, E, I, U, C e N">
+</p>
+
+Dá para mudar a ordem, tirar opções e acrescentar outras letras nas Configurações.
 
 ## Instalar
 
-1. Crie uma pasta fixa, por exemplo `Documentos\PowerKey`, e copie `dist\PowerKey.exe` para lá. O `.exe` não fica no repositório; veja [Compilar](#compilar) para gerá-lo.
-2. Dê dois cliques no arquivo. Um ícone azul com **ã** aparece ao lado do relógio (talvez dentro da setinha `^`).
-3. Clique com o botão direito no ícone e marque **Iniciar com o Windows**. Se mudar o arquivo de pasta depois, marque de novo.
-4. Se você usa o PowerToys, deixe o **Quick Accent** desativado.
+1. Baixe o `PowerKey-Instalador` em [Releases](../../releases/latest) e abra.
+2. Escolha se quer iniciar com o Windows e conclua.
+3. O ícone azul com **ã** aparece ao lado do relógio, talvez dentro da setinha `^`.
 
-Para desinstalar: desmarque **Iniciar com o Windows**, clique em **Sair** e apague o `.exe` e a pasta `%APPDATA%\PowerKey`.
+Precisa do Windows 10 (versão 1809) ou 11, de 64 bits. Foi testado só no Windows 11.
 
-## Usar
+> O app não tem assinatura digital, então o Windows pode avisar que "protegeu o computador". Para continuar, clique em **Mais informações** e em **Executar assim mesmo**.
 
-| Ação | Resultado |
-|---|---|
-| Segurar a, e, i, o, u, c ou n | Abre as opções |
-| 1 a 9 (também no numpad) | Escolhe |
-| ← → e Enter, ou clique | Escolhe |
-| Esc | Fecha sem mudar nada |
-| Qualquer outra tecla | Fecha e é digitada |
-| Shift ou Caps Lock | Opções em maiúsculas |
+Se você usa o PowerToys, desative o **Quick Accent**, que faz algo parecido. Para desinstalar, clique em **Sair** no ícone e remova o POWER KEY em Configurações do Windows › Aplicativos. Suas preferências ficam em `%APPDATA%\PowerKey`; apague a pasta se não quiser mais.
 
 ## Configurar
 
-Clique com o botão direito no ícone e abra **Configurações**. Tudo fica em `%APPDATA%\PowerKey\config.json`, que você também pode editar à mão; a mudança vale na hora.
+Clique com o botão direito no ícone. O menu tem **Pausar**, **Iniciar com o Windows**, **Configurações** e **Sair**.
 
-- `tamanhoPorcento`: tamanho do pop-up (40 a 150; 100 é o do Mac).
-- `opacidadePorcento`: opacidade do vidro (0 a 100).
-- `tempoParaSegurarMs`: tempo até abrir (150 a 1500).
-- `variacoes`: opções de cada letra, na ordem do pop-up.
-- `appsIgnorados`: executáveis em que o app não faz nada, como `jogo.exe`.
-- `soComCursorDeTexto`: apps em que letras são atalhos. Neles, o pop-up só abre com um cursor de texto confirmado.
+<p align="center">
+  <img src="docs/imagens/configuracoes.png" width="460" alt="Janela de Configurações com prévia, tamanho, opacidade e tempo">
+</p>
 
-## Roteiro de teste
+**Tamanho**, de 40% a 150%:
 
-Em todos os apps:
+<p align="center">
+  <img src="docs/imagens/tamanhos.png" width="720" alt="Painel em 50%, 100% e 150%">
+</p>
 
-- [ ] Digitar uma frase rápido: nada some, atrasa ou abre sozinho.
-- [ ] Segurar `a` e apertar `2`: sai `ã`.
-- [ ] `'` + `a` = `á`, `'` + `c` = `ç`, `~` + `a` = `ã`.
-- [ ] Segurar `Shift` + `c` e apertar `1`: sai `Ç`.
-- [ ] Segurar `e` e apertar `Esc`: fica só `e`.
-- [ ] Abrir o pop-up e trocar de janela: ele fecha.
+**Opacidade do vidro**, de 0% a 100%:
 
-Por app:
+<p align="center">
+  <img src="docs/imagens/opacidade.gif" width="720" alt="Animação: opacidade do vidro indo de 0% a 100%">
+</p>
 
-- [ ] **Bloco de Notas**: o pop-up aparece logo acima da letra, nos dois monitores.
-- [ ] **Chrome**: campo de uma página e barra de endereço. Segurar uma letra sem nenhum campo selecionado não abre nada.
-- [ ] **WhatsApp**: caixa de mensagem. Com uma opção selecionada, `Enter` escolhe e não envia a mensagem.
-- [ ] **Figma**: numa caixa de texto, o pop-up abre. No canvas, segurar uma letra não abre. Teste num arquivo sem importância.
-- [ ] **Premiere, Photoshop e Illustrator**: nos painéis, segurar uma letra não abre. Na ferramenta de texto, veja se abre. Teste num projeto sem importância.
-- [ ] **Canva**: numa caixa de texto, veja se abre e onde.
+Tudo fica em `%APPDATA%\PowerKey\config.json`. Se preferir editar à mão, a mudança vale assim que você salva:
+
+| Campo | O que é | Padrão |
+|---|---|---|
+| `tamanhoPorcento` | Tamanho do painel (100 é o do Mac) | 50 |
+| `opacidadePorcento` | Opacidade do vidro | 25 |
+| `tempoParaSegurarMs` | Tempo até abrir, de 150 a 1500 | 350 |
+| `variacoes` | Acentos de cada letra, na ordem do painel | acima |
+| `appsIgnorados` | Programas em que o app não faz nada, como `jogo.exe` | nenhum |
+| `soComCursorDeTexto` | Programas em que letras são atalhos: o painel só abre com um cursor de texto confirmado | Adobe e Figma |
 
 ## Limites
 
 - Não funciona em janelas abertas como administrador.
-- Se o app não informa onde está o cursor, o pop-up abre perto do mouse. Nos apps de `soComCursorDeTexto`, ele não abre.
-- Onde o texto é completado sozinho (barra de endereço do navegador), a troca pode deixar a letra original. Nesse caso, use a tecla morta.
-- O vidro mostra o fundo do instante em que o pop-up abriu.
+- Se o programa não informa onde está o cursor, o painel abre perto do mouse. Nos programas de `soComCursorDeTexto`, ele não abre.
+- Onde o texto se completa sozinho, como na barra de endereço do navegador, a troca pode deixar a letra original.
+- O vidro mostra o fundo do instante em que o painel abriu.
 
-## Compilar
+## Privacidade
 
-Precisa do SDK do .NET 10. O primeiro comando roda os testes; o segundo gera `dist\PowerKey.exe`.
+O app precisa acompanhar o teclado para saber quando uma letra está sendo segurada. Ele não grava o que você digita e não acessa a internet. O único arquivo que ele salva é o das suas configurações.
 
-```powershell
-dotnet run --project tests/PowerKey.Tests
+## Por dentro
+
+Feito em C# com .NET 10 e WPF, sem bibliotecas de terceiros.
+
+```
+src/PowerKey/       o aplicativo
+  Keyboard/         escuta do teclado, lógica de segurar e troca da letra
+  Popup/            painel e efeito de vidro
+  Native/           chamadas ao Windows e posição do cursor
+  Settings/         configurações e início com o Windows
+  Tray/             ícone ao lado do relógio
+tests/              testes da lógica de segurar
+instalador/         script do instalador (Inno Setup)
+ferramentas/Demo/   gera as imagens desta página
+docs/               guia de desenvolvimento, roteiro de testes, imagens e protótipo
 ```
 
-```powershell
-dotnet publish src/PowerKey -c Release -r win-x64 -o dist
-```
+Para compilar, veja [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md). Para conferir o app nos seus programas, use o [roteiro de testes](docs/TESTES.md).
+
+As cenas das animações são ilustrações, com o painel ampliado para facilitar a leitura. O painel é desenhado pelo mesmo código do app.

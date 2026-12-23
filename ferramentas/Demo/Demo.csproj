@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Gera as imagens de docs/imagens com o mesmo código que desenha o pop-up do app. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>../../src/PowerKey/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/PowerKey/Popup/PopupView.cs" />
+    <Compile Include="../../src/PowerKey/Popup/GlassRenderer.cs" />
+    <Compile Include="../../src/PowerKey/Popup/GlassTheme.cs" />
+    <Compile Include="../../src/PowerKey/Settings/AppConfig.cs" />
+    <Page Include="../../src/PowerKey/Settings/SettingsWindow.xaml" Link="Settings/SettingsWindow.xaml" />
+    <Compile Include="../../src/PowerKey/Settings/SettingsWindow.xaml.cs" />
+    <Resource Include="../../src/PowerKey/Tray/PowerKey.ico" Link="PowerKey.ico" />
+  </ItemGroup>
+</Project>
