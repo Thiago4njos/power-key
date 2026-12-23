@@ -21,6 +21,17 @@
     <PublishReadyToRun>true</PublishReadyToRun>
     <DebugType>none</DebugType>
   </PropertyGroup>
+  <!-- Versão da Microsoft Store (loja/empacotar.ps1): usa as APIs de pacote e fica em arquivos soltos. -->
+  <PropertyGroup Condition="'$(Loja)' == 'true'">
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);LOJA</DefineConstants>
+    <PublishSingleFile>false</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <IntermediateOutputPath>obj/Loja/</IntermediateOutputPath>
+    <OutputPath>bin/Loja/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
   <ItemGroup>
     <!-- Windows Forms entra só pelo ícone da bandeja -->
     <Using Remove="System.Windows.Forms" />

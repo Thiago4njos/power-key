@@ -10,9 +10,10 @@ public static class Autostart
 
     public static bool Enabled
     {
-        get { using var k = Registry.CurrentUser.OpenSubKey(Key); return k?.GetValue(Name) as string == Command; }
+        get { if (StorePackage.Active) return StorePackage.AutostartEnabled; using var k = Registry.CurrentUser.OpenSubKey(Key); return k?.GetValue(Name) as string == Command; }
         set
         {
+            if (StorePackage.Active) { StorePackage.SetAutostart(value); return; }
             using var k = Registry.CurrentUser.CreateSubKey(Key);
             if (value) k.SetValue(Name, Command); else k.DeleteValue(Name, false);
         }

@@ -24,14 +24,16 @@ public partial class App : Application
 
         // "--config <arquivo>" usa outra configuração (para testes).
         int i = Array.IndexOf(e.Args, "--config");
-        _config = new ConfigStore(i >= 0 && i + 1 < e.Args.Length ? e.Args[i + 1] : null);
+        _config = new ConfigStore(i >= 0 && i + 1 < e.Args.Length ? e.Args[i + 1] : StorePackage.ConfigFile());
+        bool firstRun = !System.IO.File.Exists(_config.FilePath);
         _controller = new AppController(_config);
         _tray = new TrayIcon(_controller, _config, Shutdown);
         _config.Failed += m => Dispatcher.BeginInvoke(() =>
             _tray.Warn($"O config.json tem um erro e foi ignorado; continua valendo a configuração anterior. {m}"));
         _config.Start();
         if (!_controller.HookInstalled) _tray.Warn("O Windows não permitiu acompanhar o teclado. Feche e abra o app de novo.");
-        if (e.Args.Contains("--settings")) _tray.ShowSettings();
+        // Pela loja não há instalador explicando: a primeira abertura mostra a janela, para não parecer que nada aconteceu.
+        if (e.Args.Contains("--settings") || (firstRun && StorePackage.Active)) _tray.ShowSettings();
     }
 
     protected override void OnExit(ExitEventArgs e)

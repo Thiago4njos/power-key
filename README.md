@@ -71,6 +71,8 @@ Dá para mudar a ordem, tirar opções e acrescentar outras letras nas Configura
 Precisa do Windows 10 (versão 1809) ou 11, de 64 bits. Foi testado só no Windows 11.
 
 > O app não tem assinatura digital, então o Windows pode avisar que "protegeu o computador". Para continuar, clique em **Mais informações** e em **Executar assim mesmo**.
+>
+> Em PCs com o **Controle Inteligente de Aplicativos** ligado (Segurança do Windows › Controle de aplicativos e do navegador), o Windows pode bloquear o instalador sem oferecer essa opção.
 
 Se você usa o PowerToys, desative o **Quick Accent**, que faz algo parecido. Para desinstalar, clique em **Sair** no ícone e remova o POWER KEY em Configurações do Windows › Aplicativos. Suas preferências ficam em `%APPDATA%\PowerKey`; apague a pasta se não quiser mais.
 
@@ -129,11 +131,12 @@ src/PowerKey/       o aplicativo
   Tray/             ícone ao lado do relógio
 tests/              testes da lógica de segurar
 instalador/         script do instalador (Inno Setup)
+loja/               pacote e página da Microsoft Store
 ferramentas/Demo/   gera as imagens desta página
 docs/               guia de desenvolvimento, roteiro de testes, imagens e protótipo
 ```
 
-Para compilar, veja [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md). Para conferir o app nos seus programas, use o [roteiro de testes](docs/TESTES.md).
+O que o app acessa e o que fica salvo está na [política de privacidade](docs/PRIVACIDADE.md). Para compilar, veja [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md). Para conferir o app nos seus programas, use o [roteiro de testes](docs/TESTES.md).
 
 As cenas das animações são ilustrações, com o painel ampliado para facilitar a leitura. O painel é desenhado pelo mesmo código do app.
 

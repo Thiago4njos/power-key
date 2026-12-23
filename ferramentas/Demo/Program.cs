@@ -45,6 +45,8 @@ internal static class Program
                 ("demo-numero", () => Gif("demo-numero", NoteStory())),
                 ("demo-setas", () => Gif("demo-setas", ChatStory())),
                 ("opacidade", () => Gif("opacidade", OpacityStory())),
+                ("instalador", InstallerArt),
+                ("loja", StoreArt),
             ];
             foreach (var (name, make) in items) if (args.Length < 2 || name.Contains(args[1])) make();
         }
@@ -158,15 +160,114 @@ internal static class Program
 
     // ---------- Imagens paradas ----------
 
+    private static BitmapSource Icon() =>
+        BitmapDecoder.Create(new Uri("pack://application:,,,/PowerKey.ico"), BitmapCreateOptions.None, BitmapCacheOption.OnLoad)
+            .Frames.OrderByDescending(x => x.PixelWidth).First();
+
+    /// <summary>Imagens do assistente de instalação: a lateral (164×314) e o ícone do canto, em 1x e 2x.</summary>
+    private static void InstallerArt()
+    {
+        string folder = Path.GetFullPath("instalador/imagens");
+        Directory.CreateDirectory(folder);
+        foreach (int s in new[] { 1, 2 })
+        {
+            var side = new Frame(164, 314, s);
+            side.Draw(d =>
+            {
+                Wallpaper(d, 164, 314);
+                d.DrawImage(Icon(), new Rect(50, 34, 64, 64));
+                var name = Text("POWER KEY", 20, Brushes.White, FontWeights.Bold);
+                d.DrawText(name, new Point((164 - name.Width) / 2, 108));
+                d.DrawText(Text("Amanhã", 28, Brushes.White, FontWeights.SemiBold), new Point(16, 240));
+            });
+            string[] options = [.. Config.Variants["a"].Take(3)];
+            var (w, _, _, padX) = PopupView.Measure(3, .8);
+            side.Popup(options, (164 - w) / 2 + padX, 168, .8, .16, 1);
+            Save(side.Bitmap, $"lateral-{s}x.png", folder);
+
+            var small = new Frame(58, 58, s);
+            small.Draw(d => d.DrawImage(Icon(), new Rect(3, 3, 52, 52)));
+            Save(small.Bitmap, $"icone-{s}x.png", folder);
+        }
+    }
+
+    /// <summary>Ícones do pacote da Microsoft Store e as imagens da página do app (1920×1080).</summary>
+    private static void StoreArt()
+    {
+        string assets = Path.GetFullPath("loja/Assets"), page = Path.GetFullPath("loja/imagens");
+        Directory.CreateDirectory(assets);
+        Directory.CreateDirectory(page);
+        void Tile(string name, int w, int h, double icon)
+        {
+            var f = new Frame(w, h, 1);
+            double s = Math.Round(h * icon);
+            f.Draw(d => d.DrawImage(Icon(), new Rect((w - s) / 2, (h - s) / 2, s, s)));
+            Save(f.Bitmap, name + ".png", assets);
+        }
+        foreach (int k in new[] { 100, 200 })
+        {
+            Tile($"StoreLogo.scale-{k}", 50 * k / 100, 50 * k / 100, 1);
+            Tile($"Square44x44Logo.scale-{k}", 44 * k / 100, 44 * k / 100, 1);
+            Tile($"Square150x150Logo.scale-{k}", 150 * k / 100, 150 * k / 100, .6);
+            Tile($"Wide310x150Logo.scale-{k}", 310 * k / 100, 150 * k / 100, .6);
+        }
+        foreach (int s in new[] { 16, 24, 32, 48, 256 })
+            foreach (string form in new[] { "", "_altform-unplated", "_altform-lightunplated" })
+                Tile($"Square44x44Logo.targetsize-{s}{form}", s, s, 1);
+
+        void Page(string name, string title, Action<DrawingContext> scene, Action<Frame> popups)
+        {
+            var f = new Frame(1280, 720, 1.5);
+            f.Draw(d =>
+            {
+                Wallpaper(d, 1280, 720);
+                var t = Text(title, 44, Brushes.White, FontWeights.Bold);
+                d.DrawText(t, new Point((1280 - t.Width) / 2, 44));
+                scene(d);
+            });
+            popups(f);
+            Save(f.Bitmap, name + ".png", page);
+        }
+
+        double before = Text("Amanh", 52, Brushes.Black, font: Body).Width;
+        Page("1-segure-a-letra", "Segure uma letra e escolha o acento", d =>
+        {
+            Shadowed(d, new Rect(140, 150, 1000, 500), 14, B(0xFBFBFD));
+            d.DrawText(Text("Anotações", 18, B(0x6E6E73), FontWeights.SemiBold), new Point(168, 166));
+            d.DrawLine(new Pen(B(0xE2E2E7), 1), new Point(140, 204), new Point(1140, 204));
+            d.DrawText(Text("Amanha", 52, B(0x1D1D1F), font: Body), new Point(200, 430));
+        }, f => f.Popup(Config.Variants["a"], 200 + before, 424 - PopupView.Measure(8, 1.6).Height, 1.6, .25, 1));
+
+        string[] order = ["a", "o", "e", "i", "u", "c", "n"];
+        (double X, double Y) Place(int i) => i switch { 0 => (140, 170), 1 => (680, 170), 2 => (140, 350), 3 => (520, 350), 4 => (850, 350), 5 => (140, 530), _ => (520, 530) };
+        Page("2-todas-as-letras", "Todos os acentos do português, e mais alguns", d =>
+        {
+            for (int i = 0; i < order.Length; i++) Key(d, Place(i).X + 21, Place(i).Y + 28, order[i].ToUpperInvariant(), false);
+        }, f =>
+        {
+            for (int i = 0; i < order.Length; i++) f.Popup(Config.Variants[order[i]], Place(i).X + 74, Place(i).Y + 8, i < 2 ? .95 : 1, .25);
+        });
+
+        Settings();
+        var shot = BitmapDecoder.Create(new Uri(Path.Combine(_out, "configuracoes.png")), BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames[0];
+        Page("3-do-seu-jeito", "Do seu jeito: tamanho, opacidade e tempo", d =>
+        {
+            double h = 560, w = h * shot.PixelWidth / shot.PixelHeight;
+            var r = new Rect((1280 - w) / 2, 125, w, h);
+            Shadowed(d, r, 8, Brushes.White);
+            d.PushClip(new RectangleGeometry(r, 8, 8));
+            d.DrawImage(shot, r);
+            d.Pop();
+        }, _ => { });
+    }
+
     private static BitmapSource Cover()
     {
         var f = new Frame(1280, 640, 1);
         f.Draw(d =>
         {
             Wallpaper(d, 1280, 640);
-            var icon = BitmapDecoder.Create(new Uri("pack://application:,,,/PowerKey.ico"), BitmapCreateOptions.None, BitmapCacheOption.OnLoad)
-                .Frames.OrderByDescending(x => x.PixelWidth).First();
-            d.DrawImage(icon, new Rect(90, 86, 84, 84));
+            d.DrawImage(Icon(), new Rect(90, 86, 84, 84));
             d.DrawText(Text("POWER KEY", 76, Brushes.White, FontWeights.Bold), new Point(198, 74));
             d.DrawText(Text("Segure uma letra. Escolha o acento.", 34, B(0xFFFFFF, .95)), new Point(92, 196));
             d.DrawText(Text("O jeito do Mac de acentuar, no Windows inteiro.", 23, B(0xFFFFFF, .82)), new Point(93, 248));
