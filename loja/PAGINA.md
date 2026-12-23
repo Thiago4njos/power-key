@@ -2,7 +2,7 @@
 
 Textos para copiar no Partner Center.
 
-**Nome:** POWER KEY (se já estiver reservado: "POWER KEY: acentos fáceis")
+**Nome:** POWER KEY: acentos fáceis (reservado, [9NPN7XNP9NW6](https://apps.microsoft.com/detail/9NPN7XNP9NW6))
 
 **Categoria:** Produtividade · **Preço:** Grátis · **Idioma:** Português (Brasil)
 

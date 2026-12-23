@@ -105,12 +105,12 @@ Tudo fica em `%APPDATA%\PowerKey\config.json`. Se preferir editar à mão, a mud
 | `tempoParaSegurarMs` | Tempo até abrir, de 150 a 1500 | 350 |
 | `variacoes` | Acentos de cada letra, na ordem do painel | acima |
 | `appsIgnorados` | Programas em que o app não faz nada, como `jogo.exe` | nenhum |
-| `soComCursorDeTexto` | Programas em que letras são atalhos: o painel só abre com um cursor de texto confirmado | Adobe e Figma |
+| `soComCursorDeTexto` | Programas em que o painel só deve abrir com um cursor de texto confirmado, para não atrapalhar atalhos | nenhum |
 
 ## Limites
 
 - Não funciona em janelas abertas como administrador.
-- Se o programa não informa onde está o cursor, o painel abre perto do mouse. Nos programas de `soComCursorDeTexto`, ele não abre.
+- Se o programa não informa onde está o cursor, o painel abre perto do mouse. No Figma e nos programas da Adobe, ele também abre se você segurar uma letra fora do texto; `Esc` ou um clique fecha.
 - Onde o texto se completa sozinho, como na barra de endereço do navegador, a troca pode deixar a letra original.
 - O vidro mostra o fundo do instante em que o painel abriu.
 

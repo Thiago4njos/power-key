@@ -37,9 +37,9 @@ dotnet run --project ferramentas/Demo
 Precisa também do SDK do Windows (`makeappx.exe`). Os ícones e as imagens da página são refeitos com `dotnet run --project ferramentas/Demo docs/imagens loja`.
 
 ```powershell
-.\loja\empacotar.ps1 -Nome "<Package/Identity/Name>" -Publisher "<Package/Identity/Publisher>" -Autor "<PublisherDisplayName>"
+.\loja\empacotar.ps1
 ```
 
-Os três valores estão no Partner Center, em Gerenciamento de produtos › Identidade do produto. O resultado é `dist\PowerKey-Loja-<versão>.msix`, sem assinatura: a Microsoft assina depois de aprovar. Cada envio precisa de uma `Version` maior.
+A identidade do app já está no script. O resultado é `dist\PowerKey-Loja-<versão>.msix`, sem assinatura: a Microsoft assina depois de aprovar. Cada envio precisa de uma `Version` maior.
 
 Nessa versão, o início com o Windows usa a tarefa do pacote e o `config.json` fica na pasta do pacote (veja `StorePackage.cs`). Os textos da página estão em [loja/PAGINA.md](../loja/PAGINA.md) e a política de privacidade em [PRIVACIDADE.md](PRIVACIDADE.md).

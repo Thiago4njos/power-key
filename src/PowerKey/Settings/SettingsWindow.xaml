@@ -41,7 +41,7 @@
         <TextBlock Opacity=".75" TextWrapping="Wrap" Margin="0,2,0,8" Text="Um executável por linha, por exemplo jogo.exe. Neles o POWER KEY não faz nada."/>
         <TextBox x:Name="Ignored" AcceptsReturn="True" MinHeight="64" AutomationProperties.Name="Apps ignorados"/>
         <TextBlock FontSize="15" FontWeight="SemiBold" Text="Abrir só com cursor de texto" Margin="0,20,0,0"/>
-        <TextBlock Opacity=".75" TextWrapping="Wrap" Margin="0,2,0,8" Text="Apps em que letras são atalhos. Um executável ou trecho do título da janela por linha."/>
+        <TextBlock Opacity=".75" TextWrapping="Wrap" Margin="0,2,0,8" Text="Apps em que o painel atrapalha os atalhos. Um executável ou trecho do título da janela por linha."/>
         <TextBox x:Name="CaretOnly" AcceptsReturn="True" MinHeight="120" AutomationProperties.Name="Abrir só com cursor de texto"/>
       </StackPanel>
     </ScrollViewer>

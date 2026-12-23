@@ -25,8 +25,9 @@ internal static class CaretLocator
     public static void WarmUp() => Task.Run(Automation);
 
     /// <param name="strict">Confirma que o elemento em foco aceita texto, mesmo se houver um cursor informado.</param>
+    /// <param name="useAutomation">Falso pula o UI Automation, que é lento em alguns programas.</param>
     /// <returns>Retângulo aproximado da letra recém-digitada (ou null) e se o foco certamente não é um campo de texto.</returns>
-    public static (PxRect? Letter, bool NotText) Find(nint window, bool strict)
+    public static (PxRect? Letter, bool NotText) Find(nint window, bool strict, bool useAutomation = true)
     {
         var info = new GuiThreadInfo { Size = Marshal.SizeOf<GuiThreadInfo>() };
         GetGUIThreadInfo(GetWindowThreadProcessId(window, 0), ref info);
@@ -41,6 +42,7 @@ internal static class CaretLocator
         PxRect? caret = Accessible(info.Focus != 0 ? info.Focus : window) is { } acc ? Valid(window, acc) : null;
         if (caret is { Width: > 0 } live && !strict) return (Letter(live), false);
 
+        if (!useAutomation) return (null, false);
         var (editable, rect) = Automation();
         if (editable is null && caret is not null)
         {

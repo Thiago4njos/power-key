@@ -37,6 +37,21 @@ internal static class ForegroundApp
     public static bool Matches(string entry, string exe) =>
         entry.Equals(exe, StringComparison.OrdinalIgnoreCase) || (entry + ".exe").Equals(exe, StringComparison.OrdinalIgnoreCase);
 
+    private static readonly string[] AdobeApps = ["Photoshop.exe", "Illustrator.exe", "InDesign.exe", "AfterFX.exe"];
+
+    /// <summary>Não informam o texto por UI Automation, e a consulta pode levar mais de um segundo.</summary>
+    public static bool IsAdobe(string exe) =>
+        AdobeApps.Any(a => a.Equals(exe, StringComparison.OrdinalIgnoreCase))
+        || exe.StartsWith("Adobe Premiere", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Programas que desenham o próprio texto e nem sempre informam o cursor. Fora do texto, Backspace apagaria
+    /// a camada ou o clipe selecionado. O título cobre o Figma aberto no navegador.
+    /// </summary>
+    public static bool IsCanvas(string exe, string title) =>
+        IsAdobe(exe) || exe.Equals("Figma.exe", StringComparison.OrdinalIgnoreCase)
+        || title.Contains("Figma", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>Jogo em tela cheia exclusiva.</summary>
     public static bool IsExclusiveFullScreen() => SHQueryUserNotificationState(out int s) == 0 && s == 3;
 

@@ -14,8 +14,8 @@ Por programa:
 - [ ] **Bloco de Notas**: o painel aparece logo acima da letra, em todos os monitores.
 - [ ] **Chrome**: campo de uma página e barra de endereço. Segurar uma letra sem nenhum campo selecionado não abre nada.
 - [ ] **WhatsApp**: caixa de mensagem. Com uma opção selecionada, `Enter` escolhe e não envia a mensagem.
-- [ ] **Figma**: numa caixa de texto, o painel abre. No canvas, segurar uma letra não abre. Use um arquivo sem importância.
-- [ ] **Premiere, Photoshop e Illustrator**: nos painéis, segurar uma letra não abre. Na ferramenta de texto, veja se abre. Use um projeto sem importância.
+- [ ] **Figma**: numa caixa de texto, o painel abre perto do texto e troca a letra. Com uma camada selecionada, escolher um acento não apaga a camada. Use um arquivo sem importância.
+- [ ] **Premiere, Photoshop e Illustrator**: com a ferramenta de texto, o painel abre e troca a letra. Com uma camada ou clipe selecionado, escolher um acento não apaga nada. Use um projeto sem importância.
 - [ ] **Canva**: numa caixa de texto, veja se abre e onde.
 
 Ícone e instalador:

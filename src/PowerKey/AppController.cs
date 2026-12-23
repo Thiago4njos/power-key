@@ -21,6 +21,7 @@ internal sealed class AppController : IHoldHost, IDisposable
     private bool _paused;
     private (nint Window, string Exe) _foreground;
     private PxRect _anchor;
+    private bool _canvas;
 
     public AppController(ConfigStore config)
     {
@@ -71,19 +72,20 @@ internal sealed class AppController : IHoldHost, IDisposable
         var (window, exe) = _foreground;
         Task.Run(() =>
         {
-            bool allowed = false;
+            bool allowed = false, canvas = false;
             PxRect anchor = default;
             try
             {
                 if (!ForegroundApp.IsExclusiveFullScreen())
                 {
                     string title = ForegroundApp.TitleOf(window);
-                    bool caretOnly = ForegroundApp.IsBorderlessFullScreen(window) || _config.Current.CaretOnlyApps.Any(a =>
+                    canvas = ForegroundApp.IsCanvas(exe, title);
+                    bool caretOnly = !canvas && ForegroundApp.IsBorderlessFullScreen(window) || _config.Current.CaretOnlyApps.Any(a =>
                         ForegroundApp.Matches(a, exe) || title.Contains(a, StringComparison.OrdinalIgnoreCase));
                     // Um app travado não pode segurar o pop-up.
-                    var find = Task.Run(() => CaretLocator.Find(window, caretOnly));
+                    var find = Task.Run(() => CaretLocator.Find(window, caretOnly, !ForegroundApp.IsAdobe(exe)));
                     var (caret, notText) = find.Wait(caretOnly ? 800 : 400) ? find.Result : (null, false);
-                    allowed = !notText && (caret is not null || !caretOnly);
+                    allowed = canvas && !caretOnly || !notText && (caret is not null || !caretOnly);
                     anchor = caret ?? MouseAnchor();
                 }
             }
@@ -91,6 +93,7 @@ internal sealed class AppController : IHoldHost, IDisposable
             lock (_lock)
             {
                 _anchor = anchor;
+                _canvas = canvas;
                 _engine.Located(token, allowed);
             }
         });
@@ -123,7 +126,11 @@ internal sealed class AppController : IHoldHost, IDisposable
     }
 
     // Fora do hook: SendInput dentro dele chamaria o próprio hook.
-    void IHoldHost.Replace(string text) => ThreadPool.UnsafeQueueUserWorkItem(_ => KeySender.ReplaceLast(text), null);
+    void IHoldHost.Replace(string text)
+    {
+        bool canvas = _canvas;
+        ThreadPool.UnsafeQueueUserWorkItem(_ => KeySender.ReplaceLast(text, canvas), null);
+    }
 
     public void Dispose()
     {

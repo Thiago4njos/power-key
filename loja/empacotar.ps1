@@ -1,12 +1,13 @@
-<#
+﻿<#
 Gera dist\PowerKey-Loja-<versão>.msix para enviar à Microsoft Store. A Microsoft assina o pacote depois de aprovar.
-Nome, Publisher e Autor vêm do Partner Center: Gerenciamento de produtos > Identidade do produto.
+Nome, Publisher e Autor são a identidade do produto 9NPN7XNP9NW6 no Partner Center. Não são segredos: vão dentro do pacote.
 #>
 param(
-    [string]$Nome = 'Provisorio.PowerKey',
-    [string]$Publisher = 'CN=Provisorio',
+    [string]$Nome = 'ThiagoAnjos.POWERKEYacentosfceis',
+    [string]$Publisher = 'CN=D9A2BCC3-C4FE-4802-BEFF-6BE506BBDDA7',
     [string]$Autor = 'Thiago Anjos',
-    [string]$Titulo = 'POWER KEY'
+    [string]$Titulo = 'POWER KEY: acentos fáceis', # nome reservado na loja
+    [string]$Menu = 'POWER KEY' # nome no menu Iniciar
 )
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path $PSScriptRoot
@@ -21,7 +22,7 @@ Copy-Item "$PSScriptRoot\Assets" $pasta -Recurse
 
 $versao = ([xml](Get-Content "$raiz\src\PowerKey\PowerKey.csproj" -Raw)).Project.PropertyGroup[0].Version + '.0'
 $manifesto = Get-Content "$PSScriptRoot\AppxManifest.xml" -Raw
-$campos = @{ Nome = $Nome; Publisher = $Publisher; Autor = $Autor; Titulo = $Titulo; Versao = $versao }
+$campos = @{ Nome = $Nome; Publisher = $Publisher; Autor = $Autor; Titulo = $Titulo; Menu = $Menu; Versao = $versao }
 foreach ($c in $campos.Keys) { $manifesto = $manifesto.Replace("{$c}", [Security.SecurityElement]::Escape($campos[$c])) }
 Set-Content "$pasta\AppxManifest.xml" $manifesto -Encoding utf8
 
@@ -38,5 +39,4 @@ Remove-Item $cfg
 
 $saida = Join-Path $raiz "dist\PowerKey-Loja-$($versao -replace '\.0$').msix"
 Rodar $sdk.FullName pack /d $pasta /p $saida /o
-if ($Nome -like 'Provisorio*') { Write-Warning 'Identidade provisória: serve para conferir, mas a loja só aceita a do Partner Center.' }
 Get-Item $saida

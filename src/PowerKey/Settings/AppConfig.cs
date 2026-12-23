@@ -31,8 +31,11 @@ public sealed class AppConfig
     /// <summary>Executáveis em que o app não faz nada.</summary>
     [JsonPropertyName("appsIgnorados")] public List<string> IgnoredApps { get; set; } = [];
 
-    /// <summary>Executável ou trecho do título. Neles, letras são atalhos: só abre com cursor de texto confirmado.</summary>
-    [JsonPropertyName("soComCursorDeTexto")] public List<string> CaretOnlyApps { get; set; } =
+    /// <summary>Executável ou trecho do título. Neles, o painel só abre com cursor de texto confirmado.</summary>
+    [JsonPropertyName("soComCursorDeTexto")] public List<string> CaretOnlyApps { get; set; } = [];
+
+    /// <summary>Padrão da versão 1.0.0, que impedia o painel de abrir nesses programas.</summary>
+    private static readonly string[] OldCaretOnly =
         ["Adobe Premiere Pro.exe", "Photoshop.exe", "Illustrator.exe", "AfterFX.exe", "InDesign.exe", "Figma"];
 
     /// <summary>Corrige o que veio do arquivo: limites, letras fora de a-z e listas vazias.</summary>
@@ -47,7 +50,7 @@ public sealed class AppConfig
             .ToDictionary(g => g.Key, g => Clean(g.SelectMany(v => v.Value ?? [])).ToArray())
             .Where(v => v.Value.Length > 0).ToDictionary(),
         IgnoredApps = Clean(IgnoredApps).ToList(),
-        CaretOnlyApps = Clean(CaretOnlyApps).ToList(),
+        CaretOnlyApps = Clean(CaretOnlyApps).ToList() is var list && list.SequenceEqual(OldCaretOnly) ? [] : list,
     };
 
     private static IEnumerable<string> Clean(IEnumerable<string>? items) =>
