@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="../../releases/latest"><b>Baixar o instalador</b></a> ·
+  <a href="#para-quem-é">Para quem é</a> ·
   <a href="#como-usar">Como usar</a> ·
   <a href="#configurar">Configurar</a> ·
   <a href="#por-dentro">Por dentro</a>
@@ -13,11 +14,19 @@
 
 Segure uma letra e escolha o acento, como no Mac. O POWER KEY fica ao lado do relógio e funciona nos programas do Windows, sem trocar o layout do teclado e sem pedir administrador.
 
-Foi feito para quem escreve em português num teclado americano (ANSI), em que `ã`, `ç` e `é` pedem combinações de teclas. As combinações continuam funcionando; o app só acrescenta um caminho mais fácil.
-
 <p align="center">
   <img src="docs/imagens/demo-numero.gif" width="720" alt="Animação: segurar A, apertar 2 e sair ã">
 </p>
+
+## Para quem é
+
+**Você comprou um teclado americano e escreve em português.** Muitos teclados mecânicos vêm no padrão americano (ANSI), sem a tecla `Ç` e sem os acentos no lugar do ABNT2. O POWER KEY nasceu assim, com um Attack Shark X85. Para escrever `ã`, `ç` ou `é`, era preciso decorar combinações de teclas. Agora é só segurar a letra e escolher.
+
+**Você quer um Windows mais parecido com o macOS.** Segurar a letra para ver os acentos é um daqueles detalhes que fazem falta para quem vem do Mac. Aqui ele funciona do mesmo jeito, com um painel inspirado no Liquid Glass da Apple.
+
+**Você só quer mais praticidade.** Serve também para quem usa de vez em quando um `ñ`, um `ü`, um `º` ou um `ª` e não quer procurar o símbolo na internet para copiar e colar.
+
+Se você já usa o layout **Estados Unidos (internacional)**, nada muda: `'` + `a` continua virando `á`. O app só acrescenta um caminho mais fácil.
 
 ## Como funciona
 
@@ -127,3 +136,5 @@ docs/               guia de desenvolvimento, roteiro de testes, imagens e protó
 Para compilar, veja [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md). Para conferir o app nos seus programas, use o [roteiro de testes](docs/TESTES.md).
 
 As cenas das animações são ilustrações, com o painel ampliado para facilitar a leitura. O painel é desenhado pelo mesmo código do app.
+
+Projeto independente, sem ligação com a Apple, a Microsoft ou a Attack Shark.
