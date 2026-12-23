@@ -1,4 +1,5 @@
 using PowerKey.Keyboard;
+using PowerKey.Native;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 int failed = 0;
@@ -37,6 +38,17 @@ Test("app ignorado repete normal", r => { r.Active = false; r.Down('A'); r.Down(
 Test("sem cursor de texto volta a repetir", r => { r.Allowed = false; r.Hold('A'); r.Down('A'); r.Expect("", open: false, raw: "aa"); });
 Test("letra sem variações repete", r => { r.Down('B'); r.Down('B'); r.Expect("", open: false, raw: "bb"); });
 Test("soltar perdido não trava a tecla", r => { r.Hold('A'); r.Engine.Reset(); r.Clock += 5000; r.Down('A'); r.Expect("", raw: "aa"); });
+Test("programas de design trocam por seleção", _ =>
+{
+    (string Exe, string Title, bool Canvas)[] cases =
+    [
+        ("Figma.exe", "Figma", true), ("chrome.exe", "Pôster – Figma - Google Chrome", true), ("chrome.exe", "Quadro – FigJam - Google Chrome", true),
+        ("photoshop.exe", "", true), ("Adobe Premiere Pro.exe", "", true), ("Adobe Premiere Pro (Beta).exe", "", true),
+        ("chrome.exe", "figma - Pesquisa Google - Google Chrome", false), ("WINWORD.EXE", "Dicas de Figma.docx - Word", false), ("notepad.exe", "", false),
+    ];
+    foreach (var (exe, title, canvas) in cases)
+        if (ForegroundApp.IsCanvas(exe, title) != canvas) throw new($"{exe} \"{title}\"");
+});
 Test("trocar de janela cancela a espera", r => { r.Down('A'); r.Engine.Reset(); r.Elapse(); r.Expect("", open: false, raw: "a"); });
 Test("clique do mouse escolhe", r => { r.Hold('A'); r.Engine.Pick(2); r.Expect("", open: false, raw: "a<à"); });
 

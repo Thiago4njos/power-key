@@ -8,5 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/PowerKey/Keyboard/HoldEngine.cs" />
+    <Compile Include="../../src/PowerKey/Native/ForegroundApp.cs" />
+    <Compile Include="../../src/PowerKey/Native/Win32.cs" />
   </ItemGroup>
 </Project>

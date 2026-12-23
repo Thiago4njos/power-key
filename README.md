@@ -24,6 +24,8 @@ Segure uma letra e escolha o acento, como no Mac. O POWER KEY fica ao lado do re
 
 **Você quer um Windows mais parecido com o macOS.** Segurar a letra para ver os acentos é um daqueles detalhes que fazem falta para quem vem do Mac. Aqui ele funciona do mesmo jeito, com um painel inspirado no Liquid Glass da Apple.
 
+**Você é designer.** O painel também abre [no Figma e no Photoshop](#para-designers), direto no texto da arte.
+
 **Você só quer mais praticidade.** Serve também para quem usa de vez em quando um `ñ`, um `ü`, um `º` ou um `ª` e não quer procurar o símbolo na internet para copiar e colar.
 
 Se você já usa o layout **Estados Unidos (internacional)**, nada muda: `'` + `a` continua virando `á`. O app só acrescenta um caminho mais fácil.
@@ -61,6 +63,22 @@ O painel nunca tira o foco da janela em que você está escrevendo.
 </p>
 
 Dá para mudar a ordem, tirar opções e acrescentar outras letras nas Configurações.
+
+## Para designers
+
+O painel também abre dentro do Figma e do Photoshop. Segure a letra no texto que você está editando e escolha o acento, sem sair da arte.
+
+<p align="center">
+  <img src="docs/imagens/figma.png" width="720" alt="Ilustração: texto Manha em edição num pôster no Figma, com o painel de acentos aberto e o ã escolhido">
+</p>
+
+<p align="center">
+  <img src="docs/imagens/photoshop.png" width="720" alt="Ilustração: texto VERA em edição num cartaz no Photoshop, com o painel de acentos em maiúsculas e o Ã escolhido">
+</p>
+
+No Figma, o painel aparece junto do texto. No Photoshop, que não informa onde está o cursor, ele aparece perto do mouse. As telas acima são ilustrações; o painel é desenhado pelo próprio app.
+
+> Precisa da versão 1.0.1, que ainda não está em Releases nem na Microsoft Store.
 
 ## Instalar
 

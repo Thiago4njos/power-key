@@ -17,7 +17,7 @@ namespace PowerKey.Demo;
 /// pelo próprio código do app e a janela de Configurações é um print de verdade.
 /// Uso: dotnet run --project ferramentas/Demo [pasta] [nome] (precisa do ffmpeg para os GIFs).
 /// </summary>
-internal static class Program
+internal static partial class Program
 {
     private const int Fps = 20;
     private static readonly FontFamily Ui = new("Segoe UI Variable Display, Segoe UI");
@@ -39,6 +39,8 @@ internal static class Program
             (string Name, Action Make)[] items =
             [
                 ("capa", () => Save(Cover(), "capa.png")),
+                ("figma", () => Save(FigmaScene(), "figma.png")),
+                ("photoshop", () => Save(PhotoshopScene(), "photoshop.png")),
                 ("tamanhos", () => Save(Sizes(), "tamanhos.png")),
                 ("letras", () => Save(Letters(), "letras.png")),
                 ("configuracoes", Settings),

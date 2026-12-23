@@ -31,7 +31,7 @@
         <DockPanel Margin="0,8,0,20">
           <TextBlock DockPanel.Dock="Right" Width="64" TextAlignment="Right" VerticalAlignment="Center"
                      Text="{Binding Value, ElementName=Hold, StringFormat={}{0:0} ms}"/>
-          <Slider x:Name="Hold" Minimum="150" Maximum="1000" TickFrequency="10" IsSnapToTickEnabled="True" VerticalAlignment="Center"
+          <Slider x:Name="Hold" Minimum="150" Maximum="1500" TickFrequency="10" IsSnapToTickEnabled="True" VerticalAlignment="Center"
                   AutomationProperties.Name="Tempo para segurar"/>
         </DockPanel>
         <TextBlock FontSize="15" FontWeight="SemiBold" Text="Variações"/>

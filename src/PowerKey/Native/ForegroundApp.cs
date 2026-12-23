@@ -46,11 +46,12 @@ internal static class ForegroundApp
 
     /// <summary>
     /// Programas que desenham o próprio texto e nem sempre informam o cursor. Fora do texto, Backspace apagaria
-    /// a camada ou o clipe selecionado. O título cobre o Figma aberto no navegador.
+    /// a camada ou o clipe selecionado. No navegador, o Figma termina o
+    /// título da aba com "– Figma" ou "– FigJam"; só conter a palavra não basta (ex.: uma busca).
     /// </summary>
     public static bool IsCanvas(string exe, string title) =>
         IsAdobe(exe) || exe.Equals("Figma.exe", StringComparison.OrdinalIgnoreCase)
-        || title.Contains("Figma", StringComparison.OrdinalIgnoreCase);
+        || title.Contains("– Fig", StringComparison.Ordinal);
 
     /// <summary>Jogo em tela cheia exclusiva.</summary>
     public static bool IsExclusiveFullScreen() => SHQueryUserNotificationState(out int s) == 0 && s == 3;
