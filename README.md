@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Baixar o instalador</b></a> ·
+  <a href="https://apps.microsoft.com/detail/9NPN7XNP9NW6"><b>Baixar grátis na Microsoft Store</b></a> ·
   <a href="#para-quem-é">Para quem é</a> ·
   <a href="#como-usar">Como usar</a> ·
   <a href="#configurar">Configurar</a> ·
@@ -82,13 +82,15 @@ No Figma, o painel aparece junto do texto. No Photoshop, que não informa onde e
 
 ## Instalar
 
-1. Baixe o `PowerKey-Instalador` em [Releases](../../releases/latest) e abra.
-2. Escolha se quer iniciar com o Windows e conclua.
-3. O ícone azul com **ã** aparece ao lado do relógio, talvez dentro da setinha `^`.
+**Pela Microsoft Store (recomendado):** abra a [página do POWER KEY](https://apps.microsoft.com/detail/9NPN7XNP9NW6) e clique em instalar. É grátis, assinado pela Microsoft e se atualiza sozinho.
+
+**Pelo instalador:** baixe o `PowerKey-Instalador` em [Releases](../../releases/latest), abra, escolha se quer iniciar com o Windows e conclua.
+
+O ícone azul com **ã** aparece ao lado do relógio, talvez dentro da setinha `^`. Use só uma das duas versões.
 
 Precisa do Windows 10 (versão 1809) ou 11, de 64 bits. Foi testado só no Windows 11.
 
-> O app não tem assinatura digital, então o Windows pode avisar que "protegeu o computador". Para continuar, clique em **Mais informações** e em **Executar assim mesmo**.
+> O instalador não tem assinatura digital, então o Windows pode avisar que "protegeu o computador". Para continuar, clique em **Mais informações** e em **Executar assim mesmo**.
 >
 > Em PCs com o **Controle Inteligente de Aplicativos** ligado (Segurança do Windows › Controle de aplicativos e do navegador), o Windows pode bloquear o instalador sem oferecer essa opção.
 
