@@ -49,6 +49,18 @@ Test("programas de design trocam por seleção", _ =>
     foreach (var (exe, title, canvas) in cases)
         if (ForegroundApp.IsCanvas(exe, title) != canvas) throw new($"{exe} \"{title}\"");
 });
+Test("jogos em janela são reconhecidos", _ =>
+{
+    string[] known = [@"C:\Jogos\MeuJogo\jogo.exe"];
+    (string Path, bool Game)[] cases =
+    [
+        (@"D:\SteamLibrary\steamapps\common\Counter-Strike Global Offensive\game\bin\win64\cs2.exe", true),
+        (@"C:\Program Files\Roblox\Versions\version-1\RobloxPlayerBeta.exe", true), (@"C:\Riot Games\VALORANT\live\VALORANT.exe", true),
+        (@"c:\jogos\meujogo\JOGO.exe", true), (@"C:\Jogos\MeuJogo\editor.exe", false),
+        (@"C:\Program Files\Google\Chrome\Application\chrome.exe", false), (@"C:\Windows\System32\notepad.exe", false), ("", false),
+    ];
+    foreach (var (path, game) in cases) if (ForegroundApp.IsGame(path, known) != game) throw new(path);
+});
 Test("trocar de janela cancela a espera", r => { r.Down('A'); r.Engine.Reset(); r.Elapse(); r.Expect("", open: false, raw: "a"); });
 Test("clique do mouse escolhe", r => { r.Hold('A'); r.Engine.Pick(2); r.Expect("", open: false, raw: "a<à"); });
 

@@ -78,7 +78,7 @@ O painel também abre dentro do Figma e do Photoshop. Segure a letra no texto qu
 
 No Figma, o painel aparece junto do texto. No Photoshop, que não informa onde está o cursor, ele aparece perto do mouse. As telas acima são ilustrações; o painel é desenhado pelo próprio app.
 
-> Precisa da versão 1.0.1, que ainda não está em Releases nem na Microsoft Store.
+> Precisa da versão 1.0.2, que ainda não está em Releases nem na Microsoft Store.
 
 ## Instalar
 
@@ -130,6 +130,7 @@ Tudo fica em `%APPDATA%\PowerKey\config.json`. Se preferir editar à mão, a mud
 ## Limites
 
 - Não funciona em janelas abertas como administrador.
+- Em jogos, inclusive em janela, segurar uma letra não abre o painel. O app reconhece os jogos pela lista do próprio Windows e pelas pastas das lojas. Se algum escapar, acrescente o executável em **Apps ignorados**.
 - Se o programa não informa onde está o cursor, o painel abre perto do mouse. No Figma e nos programas da Adobe, ele também abre se você segurar uma letra fora do texto; `Esc` ou um clique fecha.
 - Onde o texto se completa sozinho, como na barra de endereço do navegador, a troca pode deixar a letra original.
 - O vidro mostra o fundo do instante em que o painel abriu.

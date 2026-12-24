@@ -80,16 +80,18 @@ internal sealed class AppController : IHoldHost, IDisposable
                 {
                     string title = ForegroundApp.TitleOf(window);
                     canvas = ForegroundApp.IsCanvas(exe, title);
-                    bool caretOnly = !canvas && ForegroundApp.IsBorderlessFullScreen(window) || _config.Current.CaretOnlyApps.Any(a =>
+                    // Em jogos, segurar uma letra é andar ou agir: só um cursor de texto do Windows abre o painel.
+                    bool game = !canvas && ForegroundApp.IsGame(ForegroundApp.PathOf(window));
+                    bool caretOnly = game || !canvas && ForegroundApp.IsBorderlessFullScreen(window) || _config.Current.CaretOnlyApps.Any(a =>
                         ForegroundApp.Matches(a, exe) || title.Contains(a, StringComparison.OrdinalIgnoreCase));
                     // Um app travado não pode segurar o pop-up.
-                    var find = Task.Run(() => CaretLocator.Find(window, caretOnly, !ForegroundApp.IsAdobe(exe)));
+                    var find = Task.Run(() => CaretLocator.Find(window, caretOnly, !game && !ForegroundApp.IsAdobe(exe)));
                     var (caret, notText) = find.Wait(caretOnly ? 800 : 400) ? find.Result : (null, false);
                     allowed = canvas && !caretOnly || !notText && (caret is not null || !caretOnly);
                     anchor = caret ?? MouseAnchor();
                 }
             }
-            catch (AggregateException) { }
+            catch (Exception e) when (e is AggregateException or System.Security.SecurityException or UnauthorizedAccessException or System.IO.IOException) { }
             lock (_lock)
             {
                 _anchor = anchor;

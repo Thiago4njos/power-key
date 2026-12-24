@@ -67,7 +67,8 @@ O app fica na área de notificação, ao lado do relógio. Na primeira abertura,
 
 Para testar: abra o Bloco de Notas, digite "a" e continue segurando por meio segundo. O painel de acentos aparece perto do cursor. Aperte 2 para trocar por "ã". Para fechar o app, clique com o botão direito no ícone e em Sair. Não precisa de conta.
 
-## Novidades da 1.0.1 (campo "Novidades desta versão")
+## Novidades da 1.0.2 (campo "Novidades desta versão")
 
 - O painel agora abre no Figma e no Photoshop, direto no texto da arte.
+- Em jogos, inclusive em janela, segurar uma letra não abre mais o painel.
 - O tempo para segurar a letra pode ir até 1,5 segundo nas Configurações.
