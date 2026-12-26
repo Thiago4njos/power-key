@@ -78,7 +78,7 @@ O painel também abre dentro do Figma e do Photoshop. Segure a letra no texto qu
 
 No Figma, o painel aparece junto do texto. No Photoshop, que não informa onde está o cursor, ele aparece perto do mouse. As telas acima são ilustrações; o painel é desenhado pelo próprio app.
 
-> Precisa da versão 1.0.2, que ainda não está em Releases nem na Microsoft Store.
+> Precisa da versão 1.0.2 ou mais nova, que já está na [Microsoft Store](https://apps.microsoft.com/detail/9NPN7XNP9NW6).
 
 ## Instalar
 
